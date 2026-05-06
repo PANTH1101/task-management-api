@@ -1,0 +1,307 @@
+{
+  "info": {
+    "name": "Smart Task Management System",
+    "description": "Complete API collection for Task Management System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. User Management",
+      "item": [
+        {
+          "name": "Create Admin User",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Admin User\",\n  \"email\": \"admin@example.com\",\n  \"password\": \"admin123\",\n  \"role\": \"ADMIN\"\n}"
+            },
+            "url": {"raw": "http://localhost:8080/users", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["users"]}
+          }
+        },
+        {
+          "name": "Create Regular User",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"password\": \"user123\",\n  \"role\": \"USER\"\n}"
+            },
+            "url": {"raw": "http://localhost:8080/users", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["users"]}
+          }
+        },
+        {
+          "name": "Get All Users",
+          "request": {
+            "method": "GET",
+            "auth": {"type": "basic", "basic": [{"key": "username", "value": "admin@example.com"}, {"key": "password", "value": "admin123"}]},
+            "url": {"raw": "http://localhost:8080/users", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["users"]}
+          }
+        },
+        {
+          "name": "Get User by ID",
+          "request": {
+            "method": "GET",
+            "auth": {"type": "basic", "basic": [{"key": "username", "value": "admin@example.com"}, {"key": "password", "value": "admin123"}]},
+            "url": {"raw": "http://localhost:8080/users/1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["users", "1"]}
+          }
+        },
+        {
+          "name": "Delete User (Admin)",
+          "request": {
+            "method": "DELETE",
+            "auth": {"type": "basic", "basic": [{"key": "username", "value": "admin@example.com"}, {"key": "password", "value": "admin123"}]},
+            "url": {"raw": "http://localhost:8080/users/3", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["users", "3"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Project Management",
+      "item": [
+        {
+          "name": "Create Project (Admin)",
+          "request": {
+            "method": "POST",
+            "auth": {"type": "basic", "basic": [{"key": "username", "value": "admin@example.com"}, {"key": "password", "value": "admin123"}]},
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Website Redesign\",\n  \"description\": \"Complete website overhaul with modern design\"\n}"
+            },
+            "url": {"raw": "http://localhost:8080/projects", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["projects"]}
+          }
+        },
+        {
+          "name": "Get All Projects",
+          "request": {
+            "method": "GET",
+            "auth": {"type": "basic", "basic": [{"key": "username", "value": "admin@example.com"}, {"key": "password", "value": "admin123"}]},
+            "url": {"raw": "http://localhost:8080/projects", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["projects"]}
+          }
+        },
+        {
+          "name": "Get Project by ID",
+          "request": {
+            "method": "GET",
+            "auth": {"type": "basic", "basic": [{"key": "username", "value": "admin@example.com"}, {"key": "password", "value": "admin123"}]},
+            "url": {"raw": "http://localhost:8080/projects/1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["projects", "1"]}
+          }
+        },
+        {
+          "name": "Delete Project (Admin)",
+          "request": {
+            "method": "DELETE",
+            "auth": {"type": "basic", "basic": [{"key": "username", "value": "admin@example.com"}, {"key": "password", "value": "admin123"}]},
+            "url": {"raw": "http://localhost:8080/projects/1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["projects", "1"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Task Management - Basic",
+      "item": [
+        {
+          "name": "Create Task",
+          "request": {
+            "method": "POST",
+            "auth": {"type": "basic", "basic": [{"key": "username", "value": "admin@example.com"}, {"key": "password", "value": "admin123"}]},
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Design Homepage\",\n  \"description\": \"Create mockups for homepage redesign\",\n  \"priority\": \"HIGH\",\n  \"dueDate\": \"2026-04-15\",\n  \"assignedTo\": {\"id\": 2},\n  \"project\": {\"id\": 1}\n}"
+            },
+            "url": {"raw": "http://localhost:8080/tasks", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["tasks"]}
+          }
+        },
+        {
+          "name": "Get All Tasks",
+          "request": {
+            "method": "GET",
+            "auth": {"type": "basic", "basic": [{"key": "username", "value": "admin@example.com"}, {"key": "password", "value": "admin123"}]},
+            "url": {"raw": "http://localhost:8080/tasks", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["tasks"]}
+          }
+        },
+        {
+          "name": "Get Task by ID",
+          "request": {
+            "method": "GET",
+            "auth": {"type": "basic", "basic": [{"key": "username", "value": "admin@example.com"}, {"key": "password", "value": "admin123"}]},
+            "url": {"raw": "http://localhost:8080/tasks/1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["tasks", "1"]}
+          }
+        },
+        {
+          "name": "Update Task",
+          "request": {
+            "method": "PUT",
+            "auth": {"type": "basic", "basic": [{"key": "username", "value": "john@example.com"}, {"key": "password", "value": "user123"}]},
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"IN_PROGRESS\",\n  \"priority\": \"MEDIUM\"\n}"
+            },
+            "url": {"raw": "http://localhost:8080/tasks/1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["tasks", "1"]}
+          }
+        },
+        {
+          "name": "Delete Task (Admin)",
+          "request": {
+            "method": "DELETE",
+            "auth": {"type": "basic", "basic": [{"key": "username", "value": "admin@example.com"}, {"key": "password", "value": "admin123"}]},
+            "url": {"raw": "http://localhost:8080/tasks/1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["tasks", "1"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Task Management - Advanced",
+      "item": [
+        {
+          "name": "Get My Tasks",
+          "request": {
+            "method": "GET",
+            "auth": {"type": "basic", "basic": [{"key": "username", "value": "john@example.com"}, {"key": "password", "value": "user123"}]},
+            "url": {"raw": "http://localhost:8080/tasks/my", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["tasks", "my"]}
+          }
+        },
+        {
+          "name": "Get My Tasks by Status",
+          "request": {
+            "method": "GET",
+            "auth": {"type": "basic", "basic": [{"key": "username", "value": "john@example.com"}, {"key": "password", "value": "user123"}]},
+            "url": {"raw": "http://localhost:8080/tasks/my/status/PENDING", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["tasks", "my", "status", "PENDING"]}
+          }
+        },
+        {
+          "name": "Get My Tasks by Priority",
+          "request": {
+            "method": "GET",
+            "auth": {"type": "basic", "basic": [{"key": "username", "value": "john@example.com"}, {"key": "password", "value": "user123"}]},
+            "url": {"raw": "http://localhost:8080/tasks/my/priority/HIGH", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["tasks", "my", "priority", "HIGH"]}
+          }
+        },
+        {
+          "name": "Get Tasks by User ID (Admin)",
+          "request": {
+            "method": "GET",
+            "auth": {"type": "basic", "basic": [{"key": "username", "value": "admin@example.com"}, {"key": "password", "value": "admin123"}]},
+            "url": {"raw": "http://localhost:8080/tasks/user/2", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["tasks", "user", "2"]}
+          }
+        },
+        {
+          "name": "Get Tasks by Project",
+          "request": {
+            "method": "GET",
+            "auth": {"type": "basic", "basic": [{"key": "username", "value": "admin@example.com"}, {"key": "password", "value": "admin123"}]},
+            "url": {"raw": "http://localhost:8080/tasks/project/1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["tasks", "project", "1"]}
+          }
+        },
+        {
+          "name": "Get Tasks by Status",
+          "request": {
+            "method": "GET",
+            "auth": {"type": "basic", "basic": [{"key": "username", "value": "admin@example.com"}, {"key": "password", "value": "admin123"}]},
+            "url": {"raw": "http://localhost:8080/tasks/status/PENDING", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["tasks", "status", "PENDING"]}
+          }
+        },
+        {
+          "name": "Get Tasks by Priority",
+          "request": {
+            "method": "GET",
+            "auth": {"type": "basic", "basic": [{"key": "username", "value": "admin@example.com"}, {"key": "password", "value": "admin123"}]},
+            "url": {"raw": "http://localhost:8080/tasks/priority/HIGH", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["tasks", "priority", "HIGH"]}
+          }
+        },
+        {
+          "name": "Search Tasks",
+          "request": {
+            "method": "GET",
+            "auth": {"type": "basic", "basic": [{"key": "username", "value": "admin@example.com"}, {"key": "password", "value": "admin123"}]},
+            "url": {"raw": "http://localhost:8080/tasks/search?keyword=design", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["tasks", "search"], "query": [{"key": "keyword", "value": "design"}]}
+          }
+        },
+        {
+          "name": "Get Overdue Tasks",
+          "request": {
+            "method": "GET",
+            "auth": {"type": "basic", "basic": [{"key": "username", "value": "admin@example.com"}, {"key": "password", "value": "admin123"}]},
+            "url": {"raw": "http://localhost:8080/tasks/overdue", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["tasks", "overdue"]}
+          }
+        },
+        {
+          "name": "Get Dashboard",
+          "request": {
+            "method": "GET",
+            "auth": {"type": "basic", "basic": [{"key": "username", "value": "admin@example.com"}, {"key": "password", "value": "admin123"}]},
+            "url": {"raw": "http://localhost:8080/tasks/dashboard", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["tasks", "dashboard"]}
+          }
+        },
+        {
+          "name": "Assign Task (Admin)",
+          "request": {
+            "method": "PUT",
+            "auth": {"type": "basic", "basic": [{"key": "username", "value": "admin@example.com"}, {"key": "password", "value": "admin123"}]},
+            "url": {"raw": "http://localhost:8080/tasks/1/assign/2", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["tasks", "1", "assign", "2"]}
+          }
+        },
+        {
+          "name": "Delete Tasks by Project (Admin)",
+          "request": {
+            "method": "DELETE",
+            "auth": {"type": "basic", "basic": [{"key": "username", "value": "admin@example.com"}, {"key": "password", "value": "admin123"}]},
+            "url": {"raw": "http://localhost:8080/tasks/project/1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["tasks", "project", "1"]}
+          }
+        },
+        {
+          "name": "Get Task with Comments",
+          "request": {
+            "method": "GET",
+            "auth": {"type": "basic", "basic": [{"key": "username", "value": "admin@example.com"}, {"key": "password", "value": "admin123"}]},
+            "url": {"raw": "http://localhost:8080/tasks/1/details", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["tasks", "1", "details"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Comment Management",
+      "item": [
+        {
+          "name": "Add Comment",
+          "request": {
+            "method": "POST",
+            "auth": {"type": "basic", "basic": [{"key": "username", "value": "john@example.com"}, {"key": "password", "value": "user123"}]},
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"Started working on this task\",\n  \"task\": {\"id\": 1}\n}"
+            },
+            "url": {"raw": "http://localhost:8080/comments", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["comments"]}
+          }
+        },
+        {
+          "name": "Get Comments by Task",
+          "request": {
+            "method": "GET",
+            "auth": {"type": "basic", "basic": [{"key": "username", "value": "admin@example.com"}, {"key": "password", "value": "admin123"}]},
+            "url": {"raw": "http://localhost:8080/comments/task/1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["comments", "task", "1"]}
+          }
+        },
+        {
+          "name": "Add Comment (Alternative)",
+          "request": {
+            "method": "POST",
+            "auth": {"type": "basic", "basic": [{"key": "username", "value": "john@example.com"}, {"key": "password", "value": "user123"}]},
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"Great progress on this!\",\n  \"task\": {\"id\": 1}\n}"
+            },
+            "url": {"raw": "http://localhost:8080/tasks/1/comments", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["tasks", "1", "comments"]}
+          }
+        }
+      ]
+    }
+  ]
+}
